@@ -1,0 +1,539 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --accent-primary: #e5b85b;
+  --accent-secondary: #38bdf8;
+  --surface-0: #080a0f;
+  --surface-1: #0e1118;
+  --surface-2: #151923;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.dashboard-mode {
+  background:
+    radial-gradient(1000px 520px at 10% -8%, rgba(229, 184, 91, 0.06), transparent 60%),
+    radial-gradient(820px 480px at 90% 0%, rgba(56, 189, 248, 0.05), transparent 55%),
+    #07090d;
+  color: #e5e7eb;
+}
+
+/* TRUE TRANSPARENCY FOR OBS BROWSER SOURCE */
+html.obs-transparent,
+body.obs-transparent,
+body.obs-transparent #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  overflow: hidden;
+  user-select: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+   ARCHITECTURAL BROADCAST GEOMETRY & SURFACE MATERIALS
+   ===================================================================== */
+
+.broadcast-chassis {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.broadcast-chassis-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.broadcast-tag {
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* Subtle tactical micro-mesh surface (editorial, crisp, non-distracting) */
+.surface-carbon-mesh {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+.surface-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* =====================================================================
+   PRO BROADCAST SEAMLESS LOOPING MOTION (60 FPS GPU-Composited)
+   Zero rainbow clichés — pure studio light, metallic sheen, & telemetry
+   ===================================================================== */
+
+/* 1. Razor-thin metallic specular reflection gliding across dark chassis */
+@keyframes specularGlint {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  34% {
+    transform: translate3d(290%, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(290%, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+}
+
+/* 2. Traveling plasma filament along the precision 2px accent rail */
+@keyframes filamentTravel {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+  }
+}
+
+/* 3. Studio rim-light behind the protruding Rank Crest (organic, restrained) */
+@keyframes studioRimBreath {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+/* 4. Subtle levitation on protruding Rank Crest (100% pure transform, zero filter repaint!) */
+@keyframes crestFloatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+/* 5. Slow horizontal radar sweep for Tactical HUD mode */
+@keyframes tacticalRadarSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+/* 6. Gentle ambient glass light shift */
+@keyframes obsidianSheenShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 7. Micro live-signal breathing dot */
+@keyframes broadcastLiveDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+}
+
+/* 8. Subtle gold star glint (pure opacity + scale, zero animated filter!) */
+@keyframes starMetallicGlint {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* 9. Dynamic Broadcast Event Wipes (trigger ONLY on real match / rank events) */
+@keyframes broadcastWipeIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-8px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes eventPulseWin {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+  }
+  35% {
+    box-shadow: 0 0 36px 2px rgba(16, 185, 129, 0.42);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes eventPulseLoss {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75);
+  }
+  35% {
+    box-shadow: 0 0 32px 2px rgba(244, 63, 94, 0.38);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+@keyframes eventPulseRankUp {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.9);
+  }
+  30% {
+    box-shadow: 0 0 48px 6px rgba(245, 196, 81, 0.52);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 196, 81, 0);
+  }
+}
+
+.fx-specular::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 32%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.02) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: specularGlint 6.4s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.fx-filament {
+  animation: filamentTravel 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.fx-rim-breath {
+  animation: studioRimBreath 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fx-crest-float {
+  animation: crestFloatSubtle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-radar-sweep {
+  animation: tacticalRadarSweep 5.8s linear infinite;
+  will-change: transform;
+}
+
+.fx-obsidian-shift {
+  background-size: 200% 200%;
+  animation: obsidianSheenShift 11s ease-in-out infinite;
+  will-change: background-position;
+}
+
+.fx-live-dot {
+  animation: broadcastLiveDot 2.2s ease-in-out infinite;
+}
+
+.fx-star-glint {
+  animation: starMetallicGlint 3.2s ease-in-out infinite;
+}
+
+.fx-wipe-in {
+  animation: broadcastWipeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.event-surge-win {
+  animation: eventPulseWin 2.4s ease-out 1;
+}
+
+.event-surge-loss {
+  animation: eventPulseLoss 2.2s ease-out 1;
+}
+
+.event-surge-rankup {
+  animation: eventPulseRankUp 3s ease-out 1;
+}
+
+/* =====================================================================
+   BLACK CLOVER — ASTA ANTI-MAGIC SWORD SLASH CYCLE (7.5s Seamless Loop)
+   All keyframes share exact 7.5s phase sync for authentic anime timing!
+   ===================================================================== */
+
+/* Five-Leaf Clover Grimoire watermark ignites right before Asta strikes */
+@keyframes astaCloverIgnite {
+  0%,
+  62% {
+    opacity: 0.16;
+    transform: translateY(-50%) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(220, 20, 60, 0.2));
+  }
+  70% {
+    opacity: 0.72;
+    transform: translateY(-50%) scale(1.07) rotate(-4deg);
+    filter: drop-shadow(0 0 18px rgba(255, 30, 68, 0.9));
+  }
+  74% {
+    opacity: 0.88;
+    transform: translateY(-50%) scale(1.11) rotate(2deg);
+    filter: drop-shadow(0 0 26px rgba(255, 40, 75, 1));
+  }
+  84%,
+  100% {
+    opacity: 0.16;
+    transform: translateY(-50%) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(220, 20, 60, 0.2));
+  }
+}
+
+/* Primary Demon-Slayer Sword Slash: blinding 180ms diagonal tear + ink dissolve */
+@keyframes astaSlashPrimary {
+  0%,
+  71.5% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+    transform: translate3d(18px, -10px, 0) scale(0.98);
+  }
+  72% {
+    opacity: 1;
+    clip-path: inset(0 0 0 85%);
+    transform: translate3d(10px, -6px, 0) scale(1);
+  }
+  74.2% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0%);
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  77.5% {
+    opacity: 0.9;
+    clip-path: inset(0 0 0 0%);
+    transform: translate3d(-4px, 2px, 0) scale(1);
+  }
+  83.5% {
+    opacity: 0;
+    clip-path: inset(0 45% 0 0%);
+    transform: translate3d(-12px, 6px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+/* Secondary Demon-Dweller Cross-Cut Glint (snaps 180ms after primary cut) */
+@keyframes astaSlashSecondary {
+  0%,
+  74.6% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  75.2% {
+    opacity: 1;
+    clip-path: inset(0 55% 0 0);
+  }
+  76.8% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+  80.5% {
+    opacity: 0;
+    clip-path: inset(0 0% 0 70%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Instant crimson-black impact flash on the blade cut frame */
+@keyframes astaImpactVignette {
+  0%,
+  71.8% {
+    opacity: 0;
+  }
+  72.8% {
+    opacity: 0.85;
+  }
+  75.5% {
+    opacity: 0.45;
+  }
+  81%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Crisp 2.5px kinetic anime impact recoil on chassis when Asta's sword slices through */
+@keyframes astaChassisRecoil {
+  0%,
+  71.8% {
+    transform: translate3d(0, 0, 0);
+  }
+  72.4% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  73.1% {
+    transform: translate3d(2.5px, -1.5px, 0);
+  }
+  73.8% {
+    transform: translate3d(-1.5px, 1px, 0);
+  }
+  74.6%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-clover-ignite {
+  animation: astaCloverIgnite 7.5s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+.fx-asta-slash-primary {
+  animation: astaSlashPrimary 7.5s linear infinite;
+  will-change: clip-path, transform, opacity;
+}
+
+.fx-asta-slash-secondary {
+  animation: astaSlashSecondary 7.5s linear infinite;
+  will-change: clip-path, opacity;
+}
+
+.fx-asta-impact-vignette {
+  animation: astaImpactVignette 7.5s ease-out infinite;
+  will-change: opacity;
+}
+
+.fx-asta-recoil {
+  animation: astaChassisRecoil 7.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes astaImpactKick {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-5px, 3px, 0) scale(1.008);
+  }
+  38% {
+    transform: translate3d(4px, -2px, 0) scale(0.996);
+  }
+  62% {
+    transform: translate3d(-2px, 1.5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes grimoireSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flashFadeQuick {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-asta-impact-kick {
+  animation: astaImpactKick 0.36s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  will-change: transform;
+}
+
+.fx-grimoire-spin {
+  animation: grimoireSpinSlow 24s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fx-flash-fade {
+  animation: flashFadeQuick 0.45s ease-out forwards;
+}
+
+/* Checkerboard preview backdrop for verifying true transparency in Dashboard */
+.bg-checkerboard {
+  background-color: #0e131d;
+  background-image:
+    linear-gradient(45deg, #171e2c 25%, transparent 25%),
+    linear-gradient(-45deg, #171e2c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #171e2c 75%),
+    linear-gradient(-45deg, transparent 75%, #171e2c 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
